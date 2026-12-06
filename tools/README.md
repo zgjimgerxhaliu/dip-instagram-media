@@ -15,3 +15,10 @@ Brand rules: DIP design system README.
 Same spec as posts, plus optional `pool` ("green" or "cloudy") for a pool whose water clears
 during the answer. 15 s, 1080 x 1920, 30 fps, with an original generated music track (no licence needed).
 Needs ffmpeg and numpy. Prints whether the answer card stays clear of Instagram's bottom overlay.
+
+## Stories
+
+    python3 tools/render_story.py spec.json stories/story-2026-12-topic-name.png
+
+Layouts: `alert` (a feed post shown large with "POSTIM I RI", published about 2 hours after the post)
+and `tip` (one fact on one screen). 1080 x 1920; content stays clear of Instagram's top and bottom controls.
