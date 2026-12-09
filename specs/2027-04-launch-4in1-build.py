@@ -3,7 +3,7 @@ sys.path.insert(0, "/home/claude/dip-instagram-media/tools")
 from render_post import font_faces
 from playwright.sync_api import sync_playwright
 T="/home/claude/dip-instagram-media/tools"
-LOGO=f"file://{T}/logo-disc.png"; B="file:///home/claude/launch/bucket.png"; TB="file:///home/claude/launch/tablet3.png"
+LOGO=f"file://{T}/logo-disc.png"; B="file:///home/claude/launch/bucket.png"; TB="file:///home/claude/launch/tablet4.png"
 NAVY="#032f89"; BLUE="#0479f6"; YEL="#f6de04"; OCEAN="#137dc5"; WHITE="#fdfdfd"
 BIO='<p class="bio">Përdorni biocidet në mënyrë të sigurt. Lexoni gjithmonë etiketën para përdorimit.</p>'
 css=f"""{font_faces()}*{{box-sizing:border-box}}body{{margin:0}}
@@ -47,17 +47,17 @@ s3=page(f'''<img class="logo" src="{LOGO}"><span class="k" style="background:{YE
 def card(size,desc,price,old,hero):
     bg=YEL if hero else WHITE
     badge=f'<div style="position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:{NAVY};color:{YEL};font-weight:900;font-size:22px;letter-spacing:1px;padding:11px 18px;border-radius:30px;white-space:nowrap">MË E ZGJEDHURA</div>' if hero else ''
-    oldp=f'<p style="margin:22px 0 0;font-weight:900;font-size:44px;line-height:44px;color:{OCEAN}"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-5px;right:-5px;top:50%;height:6px;background:#df121b;transform:rotate(-12deg);border-radius:4px"></span></span></p>' if old else '<p style="margin:22px 0 0;font-size:44px;line-height:44px">&nbsp;</p>'
+    oldp=f'<p style="margin:40px 0 0;font-weight:900;font-size:54px;line-height:54px;color:{OCEAN}"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-5px;right:-5px;top:50%;height:6px;background:#df121b;transform:rotate(-12deg);border-radius:4px"></span></span></p>' if old else '<p style="margin:40px 0 0;font-size:54px;line-height:54px">&nbsp;</p>'
     scale="transform:scale(1.07);z-index:2;box-shadow:0 20px 40px rgba(3,47,137,.35);" if hero else ""
-    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:34px;padding:62px 14px 44px;text-align:center;color:{NAVY};{scale}">{badge}
-<p style="margin:0;font-weight:900;font-size:80px;line-height:80px">{size}</p><p style="margin:10px 0 0;font-weight:800;font-size:24px;color:{OCEAN}">{desc}</p>
-{oldp}<p style="margin:6px 0 0;font-weight:900;font-size:{100 if hero else 92}px;line-height:100px">{price}</p></div>'''
-cards=card("5 kg","Chlor90 4in1","39 €","",False)+card("10 kg","2 × 5 kg","69 €","78 €",True)+card("20 kg","4 × 5 kg","139 €","",False)
+    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:34px;padding:90px 14px 80px;text-align:center;color:{NAVY};{scale}">{badge}
+<p style="margin:0;font-weight:900;font-size:92px;line-height:92px">{size}</p>{f'<p style="margin:10px 0 0;font-weight:800;font-size:24px;color:{OCEAN}">{desc}</p>' if desc else ''}
+{oldp}<p style="margin:6px 0 0;font-weight:900;font-size:{118 if hero else 100}px;line-height:120px">{price}</p></div>'''
+cards=card("5 kg","","39 €","",False)+card("10 kg","","69 €","78 €",True)+card("20 kg","","139 €","",False)
 offer_inner=f'''<span class="k" style="background:{YEL};color:{NAVY}">OFERTA 1 - 30 PRILL</span>
 <h1 style="color:{WHITE};font-size:84px;line-height:88px">Zgjidh<br>paketën tënde.</h1>
 <img src="{B}" style="position:absolute;right:70px;top:150px;width:270px">
 <div style="display:flex;gap:22px;margin-top:200px;align-items:stretch;margin-left:-20px;margin-right:-20px">{cards}</div>
-<div style="margin-top:44px;background:{NAVY};color:{WHITE};border-radius:30px;padding:28px 36px;font-weight:900;font-size:38px;text-align:center">Dorëzim <span style="color:{YEL}">falas</span> në gjithë Kosovën</div>'''
+<div style="margin-top:70px;background:{NAVY};color:{WHITE};border-radius:30px;padding:32px 36px;font-weight:900;font-size:38px;text-align:center">Dorëzim <span style="color:{YEL}">falas</span> në gjithë Kosovën</div>'''
 s4=page(offer_inner+'<div class="swipe" style="color:'+YEL+';bottom:40px">→</div>',BLUE,WHITE)
 s5=page(f'''<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
 <img src="{LOGO}" style="width:240px;height:240px">
