@@ -3,7 +3,7 @@ sys.path.insert(0, "/home/claude/dip-instagram-media/tools")
 from render_post import font_faces
 from playwright.sync_api import sync_playwright
 T="/home/claude/dip-instagram-media/tools"
-LOGO=f"file://{T}/logo-disc.png"; B="file:///home/claude/launch/bucket.png"
+LOGO=f"file://{T}/logo-disc.png"; B="file:///home/claude/launch/bucket.png"; TB="file:///home/claude/launch/tablet3.png"
 NAVY="#032f89"; BLUE="#0479f6"; YEL="#f6de04"; OCEAN="#137dc5"; WHITE="#fdfdfd"
 BIO='<p class="bio">Përdorni biocidet në mënyrë të sigurt. Lexoni gjithmonë etiketën para përdorimit.</p>'
 css=f"""{font_faces()}*{{box-sizing:border-box}}body{{margin:0}}
@@ -18,6 +18,7 @@ def page(inner,bg,col): return f'<div class="s" style="background:{bg};color:{co
 s1=page(f'''<img class="logo" src="{LOGO}"><span class="k" style="background:{NAVY};color:{YEL}">E RE NGA DIP</span>
 <h1 style="color:{WHITE}">Një tabletë.<br><span style="color:{YEL}">Katër punë.</span></h1>
 <img src="{B}" style="position:absolute;left:190px;top:430px;width:700px">
+<img src="{TB}" style="position:absolute;right:46px;top:960px;width:270px;transform:rotate(-12deg);filter:drop-shadow(0 18px 24px rgba(3,47,137,.45))">
 <div style="position:absolute;left:80px;bottom:96px;background:{YEL};color:{NAVY};font-weight:900;font-size:34px;padding:18px 30px;border-radius:50px">Dorëzim falas në gjithë Kosovën</div>
 <div class="swipe" style="color:{YEL}">→</div>''',BLUE,WHITE)
 def fn(icon,t,sub):
@@ -31,7 +32,7 @@ icons=[ic('<path d="M32 6 L54 14 V32 C54 46 44 54 32 58 C20 54 10 46 10 32 V14 Z
  ic('<path d="M32 8 C32 8 14 30 14 42 A18 18 0 0 0 50 42 C50 30 32 8 32 8 Z"/><path d="M24 42 A8 8 0 0 0 32 50"/>'),
  ic('<circle cx="32" cy="32" r="12"/><path d="M32 4 V12 M32 52 V60 M4 32 H12 M52 32 H60 M12 12 L18 18 M46 46 L52 52 M12 52 L18 46 M46 18 L52 12"/>')]
 grid="".join(fn(i,t,s) for i,(t,s) in zip(icons,[("Dezinfekton","Mban ujin të pastër nga mikrobet"),("Parandalon algat","Që uji të mos bëhet i gjelbërt"),("Kthjellon ujin","Ujë i kthjellët, fundi i dukshëm"),("Stabilizon klorin","Klori zgjat më shumë në diell")]))
-s2=page(f'''<img class="logo" src="{LOGO}"><span class="k" style="background:{YEL};color:{NAVY}">4 NË 1</span>
+s2=page(f'''<img src="{TB}" style="position:absolute;right:50px;top:40px;width:250px;transform:rotate(10deg)"><span class="k" style="background:{YEL};color:{NAVY}">4 NË 1</span>
 <h1 style="color:{WHITE};font-size:84px;line-height:88px">Çfarë bën<br>një tabletë?</h1>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px">{grid}</div>
 <div class="swipe" style="color:{YEL};bottom:40px">→</div>''',NAVY,WHITE)
@@ -43,18 +44,18 @@ s3=page(f'''<img class="logo" src="{LOGO}"><span class="k" style="background:{YE
 <div style="margin-top:70px">{step(1,"Testo pH-in: 7,2 deri 7,6")}{step(2,"Vendose tabletën në skimer ose plluskues")}{step(3,"Lëre filtrin të punojë")}</div>
 <p style="margin:90px 0 0;color:{WHITE};font-weight:800;font-size:40px;line-height:46px;opacity:.95">Sa tableta të duhen? Llogarite në kalkulator, lidhja në bio.</p>
 {BIO}<div class="swipe" style="color:{YEL}">→</div>''',OCEAN,WHITE)
-def card(top,title,price,sub,hero):
+def card(size,desc,price,old,hero):
     bg=YEL if hero else WHITE
     badge=f'<div style="position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:{NAVY};color:{YEL};font-weight:900;font-size:26px;letter-spacing:2px;padding:12px 24px;border-radius:30px;white-space:nowrap">MË E ZGJEDHURA</div>' if hero else ''
-    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:40px;padding:76px 36px 56px;text-align:center;color:{NAVY}">{badge}
-<p style="margin:0;font-weight:900;font-size:40px">{title}</p><p style="margin:6px 0 0;font-weight:700;font-size:28px;color:{OCEAN}">{top}</p>
-<p style="margin:24px 0 0;font-weight:900;font-size:140px;line-height:140px">{price}</p>
-<p style="margin:16px 0 0;font-weight:800;font-size:30px;line-height:38px">{sub}</p></div>'''
-cards=card("5 kg","1 kovë","39 €","Për pishinat<br>e vogla",False)+card("10 kg","2 kova","69 €","34,50 € kova<br>kurse 9 €",True)
+    oldp=f'<p style="margin:26px 0 0;font-weight:900;font-size:58px;line-height:58px;color:{OCEAN}"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-6px;right:-6px;top:50%;height:7px;background:#df121b;transform:rotate(-12deg);border-radius:4px"></span></span></p>' if old else '<p style="margin:26px 0 0;font-size:58px;line-height:58px">&nbsp;</p>'
+    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:40px;padding:70px 30px 50px;text-align:center;color:{NAVY}">{badge}
+<p style="margin:0;font-weight:900;font-size:110px;line-height:110px">{size}</p><p style="margin:10px 0 0;font-weight:800;font-size:28px;color:{OCEAN}">{desc}</p>
+{oldp}<p style="margin:6px 0 0;font-weight:900;font-size:150px;line-height:150px">{price}</p></div>'''
+cards=card("5 kg","Chlor90 4in1","39 €","",False)+card("10 kg","2 × 5 kg","69 €","78 €",True)
 offer_inner=f'''<span class="k" style="background:{YEL};color:{NAVY}">OFERTA 1 - 30 PRILL</span>
 <h1 style="color:{WHITE};font-size:84px;line-height:88px">Zgjidh<br>paketën tënde.</h1>
 <img src="{B}" style="position:absolute;right:70px;top:150px;width:270px">
-<div style="display:flex;gap:28px;margin-top:190px;align-items:stretch">{cards}</div>
+<div style="display:flex;gap:28px;margin-top:170px;align-items:stretch">{cards}</div>
 <div style="margin-top:44px;background:{NAVY};color:{WHITE};border-radius:30px;padding:28px 36px;font-weight:900;font-size:38px;text-align:center">Dorëzim <span style="color:{YEL}">falas</span> në gjithë Kosovën</div>'''
 s4=page(offer_inner+'<div class="swipe" style="color:'+YEL+';bottom:40px">→</div>',BLUE,WHITE)
 s5=page(f'''<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
