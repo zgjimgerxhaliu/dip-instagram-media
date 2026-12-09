@@ -5,7 +5,8 @@
   2.45,
   2.6,
   2.75,
-  2.9
+  2.9,
+  6.85
  ],
  "scenes": [
   {
@@ -68,28 +69,35 @@
    "center": true,
    "lines": [
     {
+     "html": true,
+     "text": "<span style='display:inline-block;background:#f6de04;color:#032f89;padding:10px 44px 18px;border-radius:30px;margin-bottom:30px;transform:rotate(-3deg)'>4 NË 1</span>",
+     "size": 170,
+     "colour": "#032f89",
+     "at": 0.05
+    },
+    {
      "text": "✓ Dezinfekton",
      "size": 82,
      "colour": "#fdfdfd",
-     "at": 0.1
+     "at": 0.6
     },
     {
      "text": "✓ Parandalon algat",
      "size": 82,
      "colour": "#fdfdfd",
-     "at": 0.4
+     "at": 0.9
     },
     {
      "text": "✓ Kthjellon ujin",
      "size": 82,
      "colour": "#fdfdfd",
-     "at": 0.7
+     "at": 1.2
     },
     {
      "text": "✓ Stabilizon klorin",
      "size": 82,
      "colour": "#f6de04",
-     "at": 1.0
+     "at": 1.5
     }
    ]
   },
