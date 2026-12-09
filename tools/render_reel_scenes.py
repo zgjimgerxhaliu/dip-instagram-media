@@ -6,6 +6,7 @@ Usage:
 
 Spec:
 {
+  "music": "summer",                            # optional: "summer" (house, 122 bpm) or default (render_reel.py track)
   "pool": {"from": 2.6, "to": 10.0, "colour_from": "#3f8f3a", "colour_to": "#137dc5"},   # optional
   "scenes": [                                   # in order; each covers the one before it
     {"at": 0.0, "bg": "#f6de04",
@@ -28,7 +29,93 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from render_reel import music, FPS, DUR, nb  # noqa: E402
+from render_reel import music, FPS, DUR, SR, nb  # noqa: E402
+import wave  # noqa: E402
+import numpy as np  # noqa: E402
+
+
+def music_summer(path, pops):
+    """A second original track: bright summer house, 122 bpm in A major, marimba melody, claps,
+    pumping pads. Generated here, so no licence is needed."""
+    n = int(SR * DUR)
+    mix = np.zeros(n)
+    beat = 60 / 122
+    rng = np.random.default_rng(7)
+
+    def add(sig, start, gain):
+        i = int(start * SR)
+        j = min(n, i + len(sig))
+        if 0 <= i < n:
+            mix[i:j] += sig[: j - i] * gain
+
+    def marimba(f, length=0.45):
+        x = np.arange(int(SR * length)) / SR
+        w = np.sin(2 * np.pi * f * x) + 0.4 * np.sin(2 * np.pi * 4 * f * x) * np.exp(-x * 40)
+        return w * np.minimum(x / 0.002, 1) * np.exp(-x * 9)
+
+    def kick():
+        x = np.arange(int(SR * 0.3)) / SR
+        f = 45 + 110 * np.exp(-x * 35)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 11)
+
+    def clap():
+        x = np.arange(int(SR * 0.18)) / SR
+        nz = rng.standard_normal(len(x))
+        env = np.exp(-x * 30) + 0.6 * np.exp(-np.maximum(x - 0.012, 0) * 30) * (x > 0.012)
+        return (nz - np.convolve(nz, np.ones(4) / 4, "same")) * env
+
+    def shaker():
+        x = np.arange(int(SR * 0.05)) / SR
+        nz = rng.standard_normal(len(x))
+        return (nz - np.convolve(nz, np.ones(3) / 3, "same")) * np.exp(-x * 90)
+
+    def pad(freqs, length):
+        x = np.arange(int(SR * length)) / SR
+        w = sum(np.sin(2 * np.pi * f * x) + 0.3 * np.sin(2 * np.pi * 2.005 * f * x) for f in freqs)
+        pump = 0.35 + 0.65 * np.minimum((x % beat) / (beat * 0.55), 1)
+        return w * pump * np.minimum(x / 0.05, 1)
+
+    chords = [[220.0, 277.18, 329.63], [185.0, 220.0, 277.18], [146.83, 185.0, 220.0], [164.81, 207.65, 246.94]]
+    bass = [110.0, 92.5, 73.42, 82.41]
+    riff = [[880.0, 0, 659.25, 739.99, 0, 659.25, 554.37, 0], [739.99, 0, 554.37, 659.25, 0, 554.37, 440.0, 0],
+            [587.33, 0, 739.99, 880.0, 0, 739.99, 659.25, 0], [659.25, 0, 830.61, 987.77, 0, 880.0, 830.61, 0]]
+    end = 12.6
+    bar = 4 * beat
+    for b in range(int(end / bar) + 1):
+        t0, k = b * bar, b % 4
+        if t0 > end:
+            break
+        add(pad(chords[k], min(bar, end - t0 + 0.3)), t0, 0.05)
+        for q in range(4):
+            tq = t0 + q * beat
+            if tq > end:
+                break
+            add(kick(), tq, 0.6)
+            if q in (1, 3):
+                add(clap(), tq, 0.16)
+            add(np.sin(2 * np.pi * bass[k] * np.arange(int(SR * beat * 0.45)) / SR)
+                * np.exp(-np.arange(int(SR * beat * 0.45)) / SR * 6), tq + beat / 2, 0.3)
+        for e in range(8):
+            te = t0 + e * beat / 2
+            add(shaker(), te, 0.06)
+            f = riff[k][e]
+            if f and te < end and b >= 1:
+                add(marimba(f), te, 0.16)
+    for s in pops:
+        add(marimba(1760.0, 0.2), s, 0.12)
+    for i, f in enumerate([880.0, 1108.73, 1318.51, 1760.0]):
+        add(marimba(f, 1.4), end + i * 0.08, 0.14)
+    fade = np.ones(n)
+    fade[: int(0.2 * SR)] = np.linspace(0, 1, int(0.2 * SR))
+    fade[-int(1.2 * SR):] = np.linspace(1, 0, int(1.2 * SR))
+    mix = mix * fade
+    mix = mix / np.max(np.abs(mix)) * 0.8
+    st = (np.stack([mix, mix], 1) * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(st.tobytes())
 from render_post import font_faces  # noqa: E402
 
 E = html.escape
@@ -117,7 +204,10 @@ def main():
             sys.exit("video encode failed")
         br.close()
     wav = os.path.join(work, "music.wav")
-    music(wav, pops, bool(spec.get("pool")))
+    if spec.get("music") == "summer":
+        music_summer(wav, pops)
+    else:
+        music(wav, pops, bool(spec.get("pool")))
     tmp = os.path.join(work, "final.mp4")
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp])

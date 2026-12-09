@@ -29,4 +29,4 @@ and `tip` (one fact on one screen). 1080 x 1920; content stays clear of Instagra
 
 A second Reel look so Reels do not all feel the same: full-screen colour scenes, one idea per scene, big type
 (hook 120-190 px, steps about 104 px, nothing under 64 px), an optional pool that turns from green to blue, and the
-same generated music. See the docstring for the spec; example: specs/2027-03-reel-hapja-e-pishines-v2.json.
+generated music (default track, or "music": "summer" for a second, brighter track at 122 bpm). See the docstring for the spec; example: specs/2027-03-reel-hapja-e-pishines-v2.json.
