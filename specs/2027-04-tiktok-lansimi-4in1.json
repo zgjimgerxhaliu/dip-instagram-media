@@ -6,22 +6,23 @@
    "bg": "#f6de04",
    "lines": [
     {
-     "text": "Katër shishe",
-     "size": 124,
+     "text": "Katër produkte",
+     "size": 112,
      "colour": "#032f89",
      "at": 0.15
     },
     {
      "text": "për pishinën?",
-     "size": 124,
+     "size": 112,
      "colour": "#0479f6",
      "at": 0.7
     },
     {
-     "text": "Ka një rrugë më të thjeshtë.",
-     "size": 66,
+     "html": true,
+     "text": "<span style='display:block;margin-top:70px'>Ka një mënyrë më të&nbsp;thjeshtë.</span>",
+     "size": 72,
      "colour": "#032f89",
-     "at": 1.4
+     "at": 1.2
     }
    ],
    "center": true
