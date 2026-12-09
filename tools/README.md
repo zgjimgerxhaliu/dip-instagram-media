@@ -22,3 +22,11 @@ Needs ffmpeg and numpy. Prints whether the answer card stays clear of Instagram'
 
 Layouts: `alert` (a feed post shown large with "POSTIM I RI", published about 2 hours after the post)
 and `tip` (one fact on one screen). 1080 x 1920; content stays clear of Instagram's top and bottom controls.
+
+## Reels, scenes style
+
+    python3 tools/render_reel_scenes.py spec.json reels/2027-03-reel-topic-name.mp4
+
+A second Reel look so Reels do not all feel the same: full-screen colour scenes, one idea per scene, big type
+(hook 120-190 px, steps about 104 px, nothing under 64 px), an optional pool that turns from green to blue, and the
+same generated music. See the docstring for the spec; example: specs/2027-03-reel-hapja-e-pishines-v2.json.
