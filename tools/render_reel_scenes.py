@@ -14,7 +14,8 @@ Spec:
      "lines": [{"text": "Pranvera erdhi.", "size": 120, "colour": "#032f89", "at": 0.15}, ...],
      "images": [{"src": "tools/chlor90-tablet-cutout.png", "width": 500, "left": 290, "top": 700, "anim": "pop|spin|float", "at": 0.2}],
      "logo": false,                             # true = DIP logo centred (end card)
-     "center": false}                           # true = text centred vertically (scenes without the pool)
+     "center": false,                           # true = text centred vertically (scenes without the pool)
+     "raw": ""}                                 # optional raw HTML (absolute-positioned art); spec "css" adds keyframes, "pops" adds sound cues
   ]
 }
 Lines may set "html": true to use simple markup (for example a crossed-out price). Text sizes: hook 120-170 px, step text 90-110 px, secondary lines at least 64 px. Keep 3 to 6 words a line.
@@ -136,6 +137,8 @@ def build(spec):
         if sc.get("number"):
             inner.append(f'<p class="num" style="color:{"#f6de04" if dark else "#032f89"};'
                          f'animation:pop .45s cubic-bezier(.2,1.4,.4,1) {at + .05}s both">{E(sc["number"])}</p>')
+        if sc.get("raw"):
+            inner.append(sc["raw"])
         for im in sc.get("images", []):
             t = at + im.get("at", 0.1)
             src = im["src"] if im["src"].startswith("/") else os.path.join(os.path.dirname(HERE), im["src"])
@@ -176,8 +179,9 @@ section{{position:absolute;inset:0;display:flex;flex-direction:column;justify-co
 @keyframes pop{{from{{opacity:0;transform:scale(.4)}}to{{opacity:1;transform:none}}}}
 @keyframes spin{{to{{rotate:360deg}}}}
 @keyframes float{{0%,100%{{translate:0 0}}50%{{translate:0 -24px}}}}
-{''.join(css)}
+{''.join(css)}{spec.get('css', '')}
 </style></head><body>{''.join(body)}</body></html>"""
+    pops += spec.get("pops", [])
     return page, sorted(set(round(p, 2) for p in pops))
 
 

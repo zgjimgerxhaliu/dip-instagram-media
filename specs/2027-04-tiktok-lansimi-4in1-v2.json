@@ -1,0 +1,154 @@
+{
+ "music": "summer",
+ "css": "@keyframes fly0{0%{transform:none;opacity:1}100%{transform:translate(-260px,-1100px) rotate(-560deg);opacity:0}}@keyframes fly1{0%{transform:none;opacity:1}100%{transform:translate(-80px,-1250px) rotate(480deg);opacity:0}}@keyframes fly2{0%{transform:none;opacity:1}100%{transform:translate(160px,-1200px) rotate(-620deg);opacity:0}}@keyframes fly3{0%{transform:none;opacity:1}100%{transform:translate(420px,-1100px) rotate(700deg);opacity:0}}@keyframes rollin{0%{transform:translateX(-700px) rotate(-900deg)}70%{transform:translateX(520px) rotate(60deg)}100%{transform:translateX(330px) rotate(0deg)}}@keyframes grow{to{transform:translate(0,-40px) scale(1.5)}}",
+ "pops": [
+  2.45,
+  2.6,
+  2.75,
+  2.9
+ ],
+ "scenes": [
+  {
+   "at": 0.0,
+   "bg": "#f6de04",
+   "raw": "<div style=\"position:absolute;left:90px;top:1000px;animation:pop .45s cubic-bezier(.2,1.4,.4,1) 0.5s both, fly0 .9s cubic-bezier(.3,.1,.6,1) 2.45s forwards;transform-origin:50% 100%\"><svg width=\"170\" height=\"283\" viewBox=\"0 0 150 250\"><rect x=\"52\" y=\"6\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#f6de04\"/><rect x=\"58\" y=\"38\" width=\"34\" height=\"22\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"5\"/><path d=\"M58 60 C20 78 18 96 18 120 L18 226 Q18 244 36 244 L114 244 Q132 244 132 226 L132 120 C132 96 130 78 92 60 Z\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"6\"/><rect x=\"18\" y=\"138\" width=\"114\" height=\"62\" fill=\"#e6f0fe\"/><text x=\"75\" y=\"184\" text-anchor=\"middle\" font-family=\"Figtree\" font-weight=\"900\" font-size=\"44\" fill=\"#032f89\">1</text></svg></div><div style=\"position:absolute;left:290px;top:1000px;animation:pop .45s cubic-bezier(.2,1.4,.4,1) 0.65s both, fly1 .9s cubic-bezier(.3,.1,.6,1) 2.6s forwards;transform-origin:50% 100%\"><svg width=\"170\" height=\"283\" viewBox=\"0 0 150 250\"><rect x=\"52\" y=\"6\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#137dc5\"/><rect x=\"58\" y=\"38\" width=\"34\" height=\"22\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"5\"/><path d=\"M58 60 C20 78 18 96 18 120 L18 226 Q18 244 36 244 L114 244 Q132 244 132 226 L132 120 C132 96 130 78 92 60 Z\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"6\"/><rect x=\"18\" y=\"138\" width=\"114\" height=\"62\" fill=\"#e6f0fe\"/><text x=\"75\" y=\"184\" text-anchor=\"middle\" font-family=\"Figtree\" font-weight=\"900\" font-size=\"44\" fill=\"#032f89\">2</text></svg></div><div style=\"position:absolute;left:490px;top:1000px;animation:pop .45s cubic-bezier(.2,1.4,.4,1) 0.8s both, fly2 .9s cubic-bezier(.3,.1,.6,1) 2.75s forwards;transform-origin:50% 100%\"><svg width=\"170\" height=\"283\" viewBox=\"0 0 150 250\"><rect x=\"52\" y=\"6\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#f6de04\"/><rect x=\"58\" y=\"38\" width=\"34\" height=\"22\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"5\"/><path d=\"M58 60 C20 78 18 96 18 120 L18 226 Q18 244 36 244 L114 244 Q132 244 132 226 L132 120 C132 96 130 78 92 60 Z\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"6\"/><rect x=\"18\" y=\"138\" width=\"114\" height=\"62\" fill=\"#e6f0fe\"/><text x=\"75\" y=\"184\" text-anchor=\"middle\" font-family=\"Figtree\" font-weight=\"900\" font-size=\"44\" fill=\"#032f89\">3</text></svg></div><div style=\"position:absolute;left:690px;top:1000px;animation:pop .45s cubic-bezier(.2,1.4,.4,1) 0.95s both, fly3 .9s cubic-bezier(.3,.1,.6,1) 2.9s forwards;transform-origin:50% 100%\"><svg width=\"170\" height=\"283\" viewBox=\"0 0 150 250\"><rect x=\"52\" y=\"6\" width=\"46\" height=\"34\" rx=\"8\" fill=\"#137dc5\"/><rect x=\"58\" y=\"38\" width=\"34\" height=\"22\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"5\"/><path d=\"M58 60 C20 78 18 96 18 120 L18 226 Q18 244 36 244 L114 244 Q132 244 132 226 L132 120 C132 96 130 78 92 60 Z\" fill=\"#fdfdfd\" stroke=\"#032f89\" stroke-width=\"6\"/><rect x=\"18\" y=\"138\" width=\"114\" height=\"62\" fill=\"#e6f0fe\"/><text x=\"75\" y=\"184\" text-anchor=\"middle\" font-family=\"Figtree\" font-weight=\"900\" font-size=\"44\" fill=\"#032f89\">4</text></svg></div><div style=\"position:absolute;left:60px;top:990px;width:300px;height:300px;animation:rollin 1.3s cubic-bezier(.25,.6,.35,1) 2.1s both\"><div style=\"animation:grow .5s ease-out 3.4s forwards\"><img src=\"file:///home/claude/dip-instagram-media/tools/chlor90-tablet-cutout.png\" style=\"width:300px;display:block;filter:drop-shadow(0 20px 26px rgba(3,47,137,.35))\"></div></div>",
+   "lines": [
+    {
+     "text": "Katër produkte",
+     "size": 112,
+     "colour": "#032f89",
+     "at": 0.15
+    },
+    {
+     "text": "për pishinën?",
+     "size": 112,
+     "colour": "#0479f6",
+     "at": 0.5
+    },
+    {
+     "html": true,
+     "text": "<span style='display:block;margin-top:40px'>Ka një mënyrë më të&nbsp;thjeshtë.</span>",
+     "size": 72,
+     "colour": "#032f89",
+     "at": 3.0
+    }
+   ]
+  },
+  {
+   "at": 4.2,
+   "bg": "#032f89",
+   "lines": [
+    {
+     "text": "Një tabletë.",
+     "size": 120,
+     "colour": "#fdfdfd",
+     "at": 0.1
+    },
+    {
+     "text": "Katër punë.",
+     "size": 120,
+     "colour": "#f6de04",
+     "at": 0.5
+    }
+   ],
+   "images": [
+    {
+     "src": "tools/chlor90-tablet-cutout.png",
+     "width": 560,
+     "left": 260,
+     "top": 760,
+     "anim": "spin",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "at": 6.8,
+   "bg": "#137dc5",
+   "center": true,
+   "lines": [
+    {
+     "text": "✓ Dezinfekton",
+     "size": 82,
+     "colour": "#fdfdfd",
+     "at": 0.1
+    },
+    {
+     "text": "✓ Parandalon algat",
+     "size": 82,
+     "colour": "#fdfdfd",
+     "at": 0.4
+    },
+    {
+     "text": "✓ Kthjellon ujin",
+     "size": 82,
+     "colour": "#fdfdfd",
+     "at": 0.7
+    },
+    {
+     "text": "✓ Stabilizon klorin",
+     "size": 82,
+     "colour": "#f6de04",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "at": 9.6,
+   "bg": "#f6de04",
+   "center": true,
+   "lines": [
+    {
+     "text": "OFERTË 1 - 30 PRILL",
+     "size": 64,
+     "colour": "#df121b",
+     "at": 0.1
+    },
+    {
+     "text": "Pako 10 kg",
+     "size": 120,
+     "colour": "#032f89",
+     "at": 0.3
+    },
+    {
+     "html": true,
+     "text": "<span style='position:relative;display:inline-block;color:#137dc5'>78 €<span style='position:absolute;left:-6px;right:-6px;top:50%;height:10px;background:#df121b;transform:rotate(-12deg);border-radius:5px'></span></span>",
+     "size": 90,
+     "colour": "#137dc5",
+     "at": 0.7
+    },
+    {
+     "text": "69 €",
+     "size": 230,
+     "colour": "#df121b",
+     "at": 1.0
+    },
+    {
+     "text": "Dorëzim falas në gjithë Kosovën",
+     "size": 64,
+     "colour": "#032f89",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "at": 12.8,
+   "bg": "#0479f6",
+   "logo": true,
+   "lines": [
+    {
+     "text": "Porosit në DM",
+     "size": 84,
+     "colour": "#fdfdfd",
+     "at": 0.4
+    },
+    {
+     "text": "And just swim.",
+     "size": 64,
+     "colour": "#f6de04",
+     "at": 0.8
+    }
+   ]
+  }
+ ]
+}
