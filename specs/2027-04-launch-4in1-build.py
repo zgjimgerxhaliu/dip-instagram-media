@@ -46,16 +46,17 @@ s3=page(f'''<img class="logo" src="{LOGO}"><span class="k" style="background:{YE
 {BIO}<div class="swipe" style="color:{YEL}">→</div>''',OCEAN,WHITE)
 def card(size,desc,price,old,hero):
     bg=YEL if hero else WHITE
-    badge=f'<div style="position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:{NAVY};color:{YEL};font-weight:900;font-size:26px;letter-spacing:2px;padding:12px 24px;border-radius:30px;white-space:nowrap">MË E ZGJEDHURA</div>' if hero else ''
-    oldp=f'<p style="margin:26px 0 0;font-weight:900;font-size:58px;line-height:58px;color:{OCEAN}"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-6px;right:-6px;top:50%;height:7px;background:#df121b;transform:rotate(-12deg);border-radius:4px"></span></span></p>' if old else '<p style="margin:26px 0 0;font-size:58px;line-height:58px">&nbsp;</p>'
-    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:40px;padding:70px 30px 50px;text-align:center;color:{NAVY}">{badge}
-<p style="margin:0;font-weight:900;font-size:110px;line-height:110px">{size}</p><p style="margin:10px 0 0;font-weight:800;font-size:28px;color:{OCEAN}">{desc}</p>
-{oldp}<p style="margin:6px 0 0;font-weight:900;font-size:150px;line-height:150px">{price}</p></div>'''
-cards=card("5 kg","Chlor90 4in1","39 €","",False)+card("10 kg","2 × 5 kg","69 €","78 €",True)
+    badge=f'<div style="position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:{NAVY};color:{YEL};font-weight:900;font-size:22px;letter-spacing:1px;padding:11px 18px;border-radius:30px;white-space:nowrap">MË E ZGJEDHURA</div>' if hero else ''
+    oldp=f'<p style="margin:22px 0 0;font-weight:900;font-size:44px;line-height:44px;color:{OCEAN}"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-5px;right:-5px;top:50%;height:6px;background:#df121b;transform:rotate(-12deg);border-radius:4px"></span></span></p>' if old else '<p style="margin:22px 0 0;font-size:44px;line-height:44px">&nbsp;</p>'
+    scale="transform:scale(1.07);z-index:2;box-shadow:0 20px 40px rgba(3,47,137,.35);" if hero else ""
+    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:34px;padding:62px 14px 44px;text-align:center;color:{NAVY};{scale}">{badge}
+<p style="margin:0;font-weight:900;font-size:80px;line-height:80px">{size}</p><p style="margin:10px 0 0;font-weight:800;font-size:24px;color:{OCEAN}">{desc}</p>
+{oldp}<p style="margin:6px 0 0;font-weight:900;font-size:{100 if hero else 92}px;line-height:100px">{price}</p></div>'''
+cards=card("5 kg","Chlor90 4in1","39 €","",False)+card("10 kg","2 × 5 kg","69 €","78 €",True)+card("20 kg","4 × 5 kg","139 €","",False)
 offer_inner=f'''<span class="k" style="background:{YEL};color:{NAVY}">OFERTA 1 - 30 PRILL</span>
 <h1 style="color:{WHITE};font-size:84px;line-height:88px">Zgjidh<br>paketën tënde.</h1>
 <img src="{B}" style="position:absolute;right:70px;top:150px;width:270px">
-<div style="display:flex;gap:28px;margin-top:170px;align-items:stretch">{cards}</div>
+<div style="display:flex;gap:22px;margin-top:200px;align-items:stretch;margin-left:-20px;margin-right:-20px">{cards}</div>
 <div style="margin-top:44px;background:{NAVY};color:{WHITE};border-radius:30px;padding:28px 36px;font-weight:900;font-size:38px;text-align:center">Dorëzim <span style="color:{YEL}">falas</span> në gjithë Kosovën</div>'''
 s4=page(offer_inner+'<div class="swipe" style="color:'+YEL+';bottom:40px">→</div>',BLUE,WHITE)
 s5=page(f'''<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
