@@ -4,7 +4,8 @@ Usage:
     python3 tools/render_post.py spec.json posts/<file-name>.png
 
 Spec fields (all text in Albanian, plain text, no HTML):
-    layout:   "qa" | "myth" | "steps"
+    layout:   "qa" | "myth" | "steps", or one of the extra layouts in tools/post_layouts.py
+              ("checklist", "bigfact", "tip", "split", "greeting"; read its docstring for their fields)
     question: text in the dark question bubble
               (for "myth": the myth statement)
     answer:   big headline in the white answer bubble
@@ -102,7 +103,12 @@ def main():
     spec_path, out_path = sys.argv[1], sys.argv[2]
     with open(spec_path, encoding="utf-8") as f:
         spec = json.load(f)
-    page_html = build(spec)
+    if spec["layout"] in ("qa", "myth", "steps"):
+        page_html = build(spec)
+    else:
+        sys.path.insert(0, HERE)
+        from post_layouts import build_extra
+        page_html = build_extra(spec, f"file://{HERE}/logo-disc.png", font_faces())
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as tmp:
         tmp.write(page_html)
     from playwright.sync_api import sync_playwright
