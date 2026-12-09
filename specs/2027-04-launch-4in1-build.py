@@ -60,12 +60,12 @@ def card(pako,kg,price,old,hero):
 <p style="margin:0;font-weight:900;font-size:26px;letter-spacing:2px;color:{OCEAN}">{pako}</p>
 <p style="margin:4px 0 0;font-weight:900;font-size:80px;line-height:80px">{kg}</p>
 <div style="margin:54px 0 0">{price_html(price,96,NAVY)}</div></div>'''
-cards=card("1 PAKO","5 kg","39","",False)+card("2 PAKO","10 kg","69","78 €",True)+card("4 PAKO","20 kg","139","",False)
+cards=card("PAKO","5 kg","39","",False)+card("PAKO","10 kg","69","78 €",True)+card("PAKO","20 kg","139","",False)
 offer_inner=f'''<div style="position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.06) 0 40px,rgba(255,255,255,0) 40px 80px)"></div>
 <div style="position:relative">
 <span class="k" style="background:{RED};color:{WHITE};font-size:30px">OFERTË · 1 - 30 PRILL</span>
 <h1 style="color:{WHITE};font-size:88px;line-height:92px">Zgjidh<br>paketën tënde.</h1>
-<img src="{B}" style="position:absolute;right:-10px;top:40px;width:280px;transform:rotate(8deg)">
+<img src="{B}" style="position:absolute;right:-10px;top:40px;width:280px">
 
 <div style="display:flex;gap:18px;margin-top:180px;align-items:center;margin-left:-30px;margin-right:-30px">{cards}</div>
 <div style="margin-top:36px;background:{NAVY};color:{WHITE};border-radius:30px;padding:28px 36px;font-weight:900;font-size:40px;text-align:center;display:flex;align-items:center;justify-content:center;gap:20px">
