@@ -44,7 +44,7 @@ def build(spec):
     if spec["layout"] == "alert":
         img = os.path.join(ROOT, spec["post_image"]) if not os.path.isabs(spec["post_image"]) else spec["post_image"]
         body = (f"<p class='pill'>POSTIM I RI</p>"
-                f"<img src='file://{img}' style='width:880px;height:880px;border-radius:40px;display:block;"
+                f"<img src='file://{img}' style='width:880px;height:auto;max-height:1100px;object-fit:contain;border-radius:40px;display:block;"
                 f"box-shadow:0 0 0 10px #fdfdfd'>"
                 f"<p style='margin:0;color:#fff;font-size:44px;line-height:54px;font-weight:800;text-align:center'>"
                 f"Shiko postimin në profilin tonë</p>")
