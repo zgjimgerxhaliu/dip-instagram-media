@@ -12,11 +12,12 @@ Spec:
     {"at": 0.0, "bg": "#f6de04",
      "number": "1",                             # optional giant number (yellow on dark, navy on light)
      "lines": [{"text": "Pranvera erdhi.", "size": 120, "colour": "#032f89", "at": 0.15}, ...],
+     "images": [{"src": "tools/chlor90-tablet-cutout.png", "width": 500, "left": 290, "top": 700, "anim": "pop|spin|float", "at": 0.2}],
      "logo": false,                             # true = DIP logo centred (end card)
      "center": false}                           # true = text centred vertically (scenes without the pool)
   ]
 }
-Text sizes: hook 120-170 px, step text 90-110 px, secondary lines at least 64 px. Keep 3 to 6 words a line.
+Lines may set "html": true to use simple markup (for example a crossed-out price). Text sizes: hook 120-170 px, step text 90-110 px, secondary lines at least 64 px. Keep 3 to 6 words a line.
 Content stays inside the safe area (x 90-920, y 260-1500), clear of Instagram's and TikTok's buttons and caption.
 Music and timing are generated as in render_reel.py; a pop sounds on every scene and line.
 """
@@ -135,12 +136,20 @@ def build(spec):
         if sc.get("number"):
             inner.append(f'<p class="num" style="color:{"#f6de04" if dark else "#032f89"};'
                          f'animation:pop .45s cubic-bezier(.2,1.4,.4,1) {at + .05}s both">{E(sc["number"])}</p>')
+        for im in sc.get("images", []):
+            t = at + im.get("at", 0.1)
+            src = im["src"] if im["src"].startswith("/") else os.path.join(os.path.dirname(HERE), im["src"])
+            anim = {"pop": f"pop .5s cubic-bezier(.2,1.4,.4,1) {t}s both",
+                    "spin": f"pop .5s cubic-bezier(.2,1.4,.4,1) {t}s both, spin 6s linear {t}s infinite",
+                    "float": f"pop .5s cubic-bezier(.2,1.4,.4,1) {t}s both, float 2.4s ease-in-out {t}s infinite"}[im.get("anim", "pop")]
+            inner.append(f'<img src="file://{src}" style="position:absolute;left:{im["left"]}px;top:{im["top"]}px;'
+                         f'width:{im["width"]}px;animation:{anim};filter:drop-shadow(0 24px 30px rgba(3,47,137,.35))">')
         for ln in sc.get("lines", []):
             t = at + ln.get("at", 0.2)
             if t - at > 0.3:
                 pops.append(t)
             inner.append(f'<p class="ln" style="font-size:{ln["size"]}px;line-height:{int(ln["size"] * 1.05)}px;'
-                         f'color:{ln["colour"]};animation:up .4s ease-out {t}s both">{E(nb(ln["text"]))}</p>')
+                         f'color:{ln["colour"]};animation:up .4s ease-out {t}s both">{ln["text"] if ln.get("html") else E(nb(ln["text"]))}</p>')
         align = "center" if sc.get("logo") else "flex-start"
         body.append(f'<section style="background:{sc["bg"]};z-index:{i + 1};align-items:{align};justify-content:{"center" if sc.get("logo") or sc.get("center") else "flex-start"};'
                     f'animation:in .25s ease-out {at}s both">{"".join(inner)}</section>')
@@ -165,6 +174,8 @@ section{{position:absolute;inset:0;display:flex;flex-direction:column;justify-co
 @keyframes out{{to{{opacity:0}}}}
 @keyframes up{{from{{opacity:0;transform:translateY(50px)}}to{{opacity:1;transform:none}}}}
 @keyframes pop{{from{{opacity:0;transform:scale(.4)}}to{{opacity:1;transform:none}}}}
+@keyframes spin{{to{{rotate:360deg}}}}
+@keyframes float{{0%,100%{{translate:0 0}}50%{{translate:0 -24px}}}}
 {''.join(css)}
 </style></head><body>{''.join(body)}</body></html>"""
     return page, sorted(set(round(p, 2) for p in pops))

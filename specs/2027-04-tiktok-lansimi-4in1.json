@@ -1,0 +1,168 @@
+{
+ "music": "summer",
+ "scenes": [
+  {
+   "at": 0.0,
+   "bg": "#f6de04",
+   "lines": [
+    {
+     "text": "Katër shishe",
+     "size": 124,
+     "colour": "#032f89",
+     "at": 0.15
+    },
+    {
+     "text": "për pishinën?",
+     "size": 124,
+     "colour": "#0479f6",
+     "at": 0.7
+    },
+    {
+     "text": "Ka një rrugë më të thjeshtë.",
+     "size": 66,
+     "colour": "#032f89",
+     "at": 1.4
+    }
+   ],
+   "center": true
+  },
+  {
+   "at": 2.4,
+   "bg": "#0479f6",
+   "lines": [
+    {
+     "text": "E re nga DIP",
+     "size": 110,
+     "colour": "#f6de04",
+     "at": 0.1
+    }
+   ],
+   "images": [
+    {
+     "src": "tools/chlor90-bucket-cutout.png",
+     "width": 760,
+     "left": 150,
+     "top": 560,
+     "anim": "float",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "at": 5.0,
+   "bg": "#032f89",
+   "lines": [
+    {
+     "text": "Një tabletë.",
+     "size": 120,
+     "colour": "#fdfdfd",
+     "at": 0.1
+    },
+    {
+     "text": "Katër punë.",
+     "size": 120,
+     "colour": "#f6de04",
+     "at": 0.6
+    }
+   ],
+   "images": [
+    {
+     "src": "tools/chlor90-tablet-cutout.png",
+     "width": 560,
+     "left": 260,
+     "top": 760,
+     "anim": "spin",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "at": 7.6,
+   "bg": "#137dc5",
+   "lines": [
+    {
+     "text": "✓ Dezinfekton",
+     "size": 82,
+     "colour": "#fdfdfd",
+     "at": 0.1
+    },
+    {
+     "text": "✓ Parandalon algat",
+     "size": 82,
+     "colour": "#fdfdfd",
+     "at": 0.5
+    },
+    {
+     "text": "✓ Kthjellon ujin",
+     "size": 82,
+     "colour": "#fdfdfd",
+     "at": 0.9
+    },
+    {
+     "text": "✓ Stabilizon klorin",
+     "size": 82,
+     "colour": "#f6de04",
+     "at": 1.3
+    }
+   ],
+   "center": true
+  },
+  {
+   "at": 10.2,
+   "bg": "#f6de04",
+   "lines": [
+    {
+     "text": "OFERTË 1 - 30 PRILL",
+     "size": 64,
+     "colour": "#df121b",
+     "at": 0.1
+    },
+    {
+     "text": "Pako 10 kg",
+     "size": 120,
+     "colour": "#032f89",
+     "at": 0.3
+    },
+    {
+     "html": true,
+     "text": "<span style='position:relative;display:inline-block;color:#137dc5'>78 €<span style='position:absolute;left:-6px;right:-6px;top:50%;height:10px;background:#df121b;transform:rotate(-12deg);border-radius:5px'></span></span>",
+     "size": 90,
+     "colour": "#137dc5",
+     "at": 0.8
+    },
+    {
+     "text": "69 €",
+     "size": 230,
+     "colour": "#df121b",
+     "at": 1.1
+    },
+    {
+     "text": "Dorëzim falas në gjithë Kosovën",
+     "size": 64,
+     "colour": "#032f89",
+     "at": 1.6
+    }
+   ],
+   "center": true
+  },
+  {
+   "at": 12.8,
+   "bg": "#0479f6",
+   "logo": true,
+   "lines": [
+    {
+     "text": "Porosit në DM",
+     "size": 84,
+     "colour": "#fdfdfd",
+     "at": 0.4
+    },
+    {
+     "text": "And just swim.",
+     "size": 64,
+     "colour": "#f6de04",
+     "at": 0.8
+    }
+   ]
+  }
+ ]
+}
