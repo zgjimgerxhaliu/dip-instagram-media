@@ -44,20 +44,34 @@ s3=page(f'''<img class="logo" src="{LOGO}"><span class="k" style="background:{YE
 <div style="margin-top:70px">{step(1,"Testo pH-in: 7,2 deri 7,6")}{step(2,"Vendose tabletën në skimer ose plluskues")}{step(3,"Lëre filtrin të punojë")}</div>
 <p style="margin:90px 0 0;color:{WHITE};font-weight:800;font-size:40px;line-height:46px;opacity:.95">Sa tableta të duhen? Llogarite në kalkulator, lidhja në bio.</p>
 {BIO}<div class="swipe" style="color:{YEL}">→</div>''',OCEAN,WHITE)
-def card(size,desc,price,old,hero):
-    bg=YEL if hero else WHITE
-    badge=f'<div style="position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:{NAVY};color:{YEL};font-weight:900;font-size:22px;letter-spacing:1px;padding:11px 18px;border-radius:30px;white-space:nowrap">MË E ZGJEDHURA</div>' if hero else ''
-    oldp=f'<p style="margin:40px 0 0;font-weight:900;font-size:54px;line-height:54px;color:{OCEAN}"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-5px;right:-5px;top:50%;height:6px;background:#df121b;transform:rotate(-12deg);border-radius:4px"></span></span></p>' if old else '<p style="margin:40px 0 0;font-size:54px;line-height:54px">&nbsp;</p>'
-    scale="transform:scale(1.07);z-index:2;box-shadow:0 20px 40px rgba(3,47,137,.35);" if hero else ""
-    return f'''<div style="position:relative;flex:1;background:{bg};border-radius:34px;padding:90px 14px 80px;text-align:center;color:{NAVY};{scale}">{badge}
-<p style="margin:0;font-weight:900;font-size:92px;line-height:92px">{size}</p>{f'<p style="margin:10px 0 0;font-weight:800;font-size:24px;color:{OCEAN}">{desc}</p>' if desc else ''}
-{oldp}<p style="margin:6px 0 0;font-weight:900;font-size:{118 if hero else 100}px;line-height:120px">{price}</p></div>'''
-cards=card("5 kg","","39 €","",False)+card("10 kg","","69 €","78 €",True)+card("20 kg","","139 €","",False)
-offer_inner=f'''<span class="k" style="background:{YEL};color:{NAVY}">OFERTA 1 - 30 PRILL</span>
-<h1 style="color:{WHITE};font-size:84px;line-height:88px">Zgjidh<br>paketën tënde.</h1>
-<img src="{B}" style="position:absolute;right:70px;top:150px;width:270px">
-<div style="display:flex;gap:22px;margin-top:200px;align-items:stretch;margin-left:-20px;margin-right:-20px">{cards}</div>
-<div style="margin-top:70px;background:{NAVY};color:{WHITE};border-radius:30px;padding:32px 36px;font-weight:900;font-size:38px;text-align:center">Dorëzim <span style="color:{YEL}">falas</span> në gjithë Kosovën</div>'''
+RED="#df121b"
+def price_html(n,size,col):
+    return f'<p style="margin:0;font-weight:900;color:{col};line-height:1;display:flex;justify-content:center;align-items:flex-start"><span style="font-size:{size}px;letter-spacing:-3px">{n}</span><span style="font-size:{int(size*0.45)}px;margin:{int(size*0.08)}px 0 0 4px">€</span></p>'
+def card(pako,kg,price,old,hero):
+    if hero:
+        return f'''<div style="position:relative;flex:1.18;background:{YEL};border:8px solid {NAVY};border-radius:34px;padding:76px 10px 40px;text-align:center;color:{NAVY};z-index:2;transform:translateY(-34px);box-shadow:0 26px 50px rgba(3,47,137,.45)">
+<div style="position:absolute;top:-30px;left:18px;background:{NAVY};color:{YEL};font-weight:900;font-size:24px;letter-spacing:1px;padding:13px 20px;border-radius:30px;white-space:nowrap">MË E ZGJEDHURA</div>
+<div style="position:absolute;top:-96px;right:-64px;width:150px;height:150px;border-radius:75px;background:{RED};color:{WHITE};transform:rotate(14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3);border:5px dashed rgba(255,255,255,.7)"><span style="font-weight:800;font-size:24px;line-height:26px">KURSEN</span><span style="font-weight:900;font-size:56px;line-height:56px">9 €</span></div>
+<p style="margin:0;font-weight:900;font-size:30px;letter-spacing:2px;color:{OCEAN}">{pako}</p>
+<p style="margin:4px 0 0;font-weight:900;font-size:104px;line-height:104px">{kg}</p>
+<p style="margin:26px 0 0;font-weight:900;font-size:50px;line-height:50px;color:{NAVY};opacity:.7"><span style="position:relative;display:inline-block">{old}<span style="position:absolute;left:-6px;right:-6px;top:52%;height:7px;background:{RED};transform:rotate(-14deg);border-radius:4px"></span></span></p>
+<div style="margin:10px 0 0">{price_html(price,150,RED)}</div></div>'''
+    return f'''<div style="position:relative;flex:1;background:{WHITE};border-radius:30px;padding:56px 8px 40px;text-align:center;color:{NAVY}">
+<p style="margin:0;font-weight:900;font-size:26px;letter-spacing:2px;color:{OCEAN}">{pako}</p>
+<p style="margin:4px 0 0;font-weight:900;font-size:80px;line-height:80px">{kg}</p>
+<div style="margin:54px 0 0">{price_html(price,96,NAVY)}</div></div>'''
+cards=card("1 PAKO","5 kg","39","",False)+card("2 PAKO","10 kg","69","78 €",True)+card("4 PAKO","20 kg","139","",False)
+offer_inner=f'''<div style="position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.06) 0 40px,rgba(255,255,255,0) 40px 80px)"></div>
+<div style="position:relative">
+<span class="k" style="background:{RED};color:{WHITE};font-size:30px">OFERTË · 1 - 30 PRILL</span>
+<h1 style="color:{WHITE};font-size:88px;line-height:92px">Zgjidh<br>paketën tënde.</h1>
+<img src="{B}" style="position:absolute;right:-10px;top:40px;width:280px;transform:rotate(8deg)">
+
+<div style="display:flex;gap:18px;margin-top:180px;align-items:center;margin-left:-30px;margin-right:-30px">{cards}</div>
+<div style="margin-top:36px;background:{NAVY};color:{WHITE};border-radius:30px;padding:28px 36px;font-weight:900;font-size:40px;text-align:center;display:flex;align-items:center;justify-content:center;gap:20px">
+<svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="{YEL}" stroke-width="5" stroke-linejoin="round"><path d="M3 6 H38 V32 H3 Z M38 14 H52 L61 24 V32 H38"/><circle cx="14" cy="36" r="5" fill="{NAVY}"/><circle cx="50" cy="36" r="5" fill="{NAVY}"/></svg>
+<span>Dorëzim <span style="color:{YEL}">FALAS</span> në gjithë Kosovën</span></div>
+<p style="margin:22px 0 0;text-align:center;color:{YEL};font-weight:900;font-size:34px">Porosit në DM ose WhatsApp</p></div>'''
 s4=page(offer_inner+'<div class="swipe" style="color:'+YEL+';bottom:40px">→</div>',BLUE,WHITE)
 s5=page(f'''<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
 <img src="{LOGO}" style="width:240px;height:240px">
