@@ -22,19 +22,18 @@ def pool(w):
 <path d="M650 120 V40 a26 26 0 0 1 52 0" stroke="#fdfdfd" stroke-width="12" fill="none" stroke-linecap="round" opacity=".6"/>
 </svg>'''
 def page(w,h,story):
-    top=380 if story else 70
+    top=400 if story else 110
     logo=150 if story else 120
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{font_faces()}body{{margin:0}}</style></head><body>
 <div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,#0a4fbf 0%,{NAVY} 70%);font-family:Figtree">
 {snow(w,h,70 if story else 45,7)}{flake(70,160 if story else 150,70)}{flake(w-150,140 if story else 230,56,.7)}{flake(w-220,top+560 if story else 520,40,.5)}
 <div style="position:absolute;left:0;right:0;top:{top}px;display:flex;flex-direction:column;align-items:center;text-align:center">
 <img src="file://{T}/logo-disc.png" style="width:{logo}px;height:{logo}px">
-<p style="margin:{40 if story else 26}px 0 0;color:{YEL};font-weight:900;font-size:{50 if story else 42}px;letter-spacing:.3em">GËZUAR FESTAT</p>
+<p style="margin:{40 if story else 26}px 0 0;color:{YEL};font-weight:900;font-size:{50 if story else 42}px;letter-spacing:.2em">GËZUAR KRISHTLINDJET</p>
 <p style="margin:{24 if story else 14}px 0 0;color:{W};font-weight:900;font-size:{124 if story else 104}px;line-height:{128 if story else 108}px">Pishina pushon.</p>
 <p style="margin:0;color:{YEL};font-weight:900;font-size:{124 if story else 104}px;line-height:{128 if story else 108}px">Ju festoni.</p>
 <div style="margin-top:{60 if story else 30}px">{pool(820 if story else 640)}</div>
-<p style="margin:{40 if story else 18}px 0 0;color:{W};font-weight:700;font-size:{50 if story else 40}px;line-height:{62 if story else 50}px;max-width:{860 if story else 900}px">Ju urojmë festa të qeta me familjen.<br>Shihemi në pranverë, te uji.</p>
-<p style="margin:{44 if story else 20}px 0 0;color:{YEL};font-weight:900;font-size:{48 if story else 38}px">And just swim.</p>
+<p style="margin:{40 if story else 18}px 0 0;color:{W};font-weight:700;font-size:{50 if story else 40}px;line-height:{62 if story else 50}px;max-width:{960 if story else 960}px">Ju urojmë Krishtlindje të qeta me&nbsp;familjen.<br>Shihemi në pranverë, te uji.</p>
 </div></div></body></html>'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome")
