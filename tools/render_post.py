@@ -38,18 +38,18 @@ def font_faces():
     )
 
 
-PLUS = (f'<svg width="88" height="88" viewBox="0 0 88 88" style="flex:none"><path d="M44 12V76M12 44H76" '
+PLUS = (f'<svg width="72" height="72" viewBox="0 0 88 88" style="flex:none"><path d="M44 12V76M12 44H76" '
         f'stroke="{YELLOW}" stroke-width="18" stroke-linecap="round" fill="none"/></svg>')
-MINUS = (f'<svg width="88" height="88" viewBox="0 0 88 88" style="flex:none"><path d="M12 44H76" '
+MINUS = (f'<svg width="72" height="72" viewBox="0 0 88 88" style="flex:none"><path d="M12 44H76" '
          f'stroke="{BLUE}" stroke-width="18" stroke-linecap="round" fill="none"/></svg>')
-TUBE = ('<svg width="96" height="96" viewBox="0 0 96 96" style="flex:none"><circle cx="48" cy="48" r="44" '
+TUBE = ('<svg width="84" height="84" viewBox="0 0 96 96" style="flex:none"><circle cx="48" cy="48" r="44" '
         'stroke="#ffffff" stroke-width="5" fill="none"/><path d="M38 24H58M42 24V64a6 6 0 0 0 12 0V24M42 46H54" '
         'stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>')
 
 
 def pill(word, bg, fg, width, size):
     return (f'<p style="margin:0;flex:none;width:{width}px;text-align:center;background:{bg};color:{fg};'
-            f'border-radius:999px;padding:12px 0;font-size:{size}px;line-height:32px;font-weight:900;'
+            f'border-radius:999px;padding:14px 0;font-size:{size}px;line-height:36px;font-weight:900;'
             f'letter-spacing:0.06em">{E(word)}</p>')
 
 
@@ -63,38 +63,38 @@ def keep_short_words(text):
 
 def build(spec):
     layout = spec["layout"]
-    q_label = pill("MIT", YELLOW, NAVY, 150, 28) if layout == "myth" else PLUS
-    a_label = pill("E VËRTETA", BLUE, "#ffffff", 190, 24) if layout == "myth" else MINUS
+    q_label = pill("MIT", YELLOW, NAVY, 150, 34) if layout == "myth" else PLUS
+    a_label = pill("E VËRTETA", BLUE, "#ffffff", 210, 28) if layout == "myth" else MINUS
     question = E(keep_short_words(spec["question"]))
     answer = E(spec["answer"])
     if layout == "steps":
         rows = "".join(
             f'<div style="display:flex;align-items:center;gap:20px">'
-            f'<p style="margin:0;flex:none;width:52px;height:52px;border-radius:50%;background:{YELLOW};color:{NAVY};'
-            f'font-size:28px;line-height:52px;text-align:center;font-weight:900">{i}</p>'
-            f'<p style="margin:0;color:{NAVY};font-size:30px;line-height:36px;font-weight:700">{E(keep_short_words(s))}</p></div>'
+            f'<p style="margin:0;flex:none;width:60px;height:60px;border-radius:50%;background:{YELLOW};color:{NAVY};'
+            f'font-size:34px;line-height:60px;text-align:center;font-weight:900">{i}</p>'
+            f'<p style="margin:0;color:{NAVY};font-size:40px;line-height:46px;font-weight:700">{E(keep_short_words(s))}</p></div>'
             for i, s in enumerate(spec["steps"], 1))
         inner = (f'<div style="display:flex;flex-direction:column;gap:14px">'
-                 f'<p style="margin:0;color:{BLUE};font-size:52px;line-height:56px;font-weight:900">{answer}</p>{rows}</div>')
-        logo = 180
+                 f'<p style="margin:0;color:{BLUE};font-size:64px;line-height:68px;font-weight:900">{answer}</p>{rows}</div>')
+        logo = 120
     else:
         inner = (f'<div style="display:flex;flex-direction:column;gap:8px">'
-                 f'<p style="margin:0;color:{BLUE};font-size:{56 if len(spec["answer"]) > 12 else 64}px;line-height:68px;font-weight:900">{answer}</p>'
-                 f'<p style="margin:0;color:{NAVY};font-size:30px;line-height:38px;font-weight:700">{E(keep_short_words(spec["body"]))}</p></div>')
-        logo = 220
+                 f'<p style="margin:0;color:{BLUE};font-size:{70 if len(spec["answer"]) > 12 else 84}px;line-height:{76 if len(spec["answer"]) > 12 else 88}px;font-weight:900">{answer}</p>'
+                 f'<p style="margin:0;color:{NAVY};font-size:42px;line-height:50px;font-weight:700">{E(keep_short_words(spec["body"]))}</p></div>')
+        logo = 150
     t1, t2, t3 = (E(x) for x in spec["tip"])
     return f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"><style>{font_faces()}body{{margin:0}}</style></head><body>
-<div style="width:1080px;height:1080px;box-sizing:border-box;padding:48px 64px;background:{BLUE};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:Figtree,sans-serif">
+<div style="width:1080px;height:1080px;box-sizing:border-box;padding:36px 48px;background:{BLUE};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-family:Figtree,sans-serif">
 <img src="file://{HERE}/logo.png" style="width:{logo}px;height:{round(logo*1.0236)}px;display:block">
-<div style="position:relative;width:100%;box-sizing:border-box;background:{OCEAN};border-radius:48px;padding:34px 48px;display:flex;align-items:center;gap:36px">
+<div style="position:relative;width:100%;box-sizing:border-box;background:{OCEAN};border-radius:44px;padding:30px 40px;display:flex;align-items:center;gap:28px">
 {q_label}<div style="width:3px;align-self:stretch;background:{YELLOW};flex:none"></div>
-<h1 style="margin:0;color:#ffffff;font-size:44px;line-height:52px;font-weight:800">{question}</h1>
+<h1 style="margin:0;color:#ffffff;font-size:58px;line-height:66px;font-weight:800">{question}</h1>
 <div style="position:absolute;left:56px;bottom:-26px;width:52px;height:28px;background:{OCEAN};clip-path:polygon(0 0,100% 0,0 100%)"></div></div>
-<div style="position:relative;width:100%;box-sizing:border-box;background:{WHITE};border-radius:48px;padding:32px 48px;display:flex;align-items:center;gap:36px">
+<div style="position:relative;width:100%;box-sizing:border-box;background:{WHITE};border-radius:44px;padding:30px 40px;display:flex;align-items:center;gap:28px">
 {a_label}<div style="width:3px;align-self:stretch;background:{BLUE};flex:none"></div>{inner}
 <div style="position:absolute;right:64px;bottom:-26px;width:52px;height:28px;background:{WHITE};clip-path:polygon(0 0,100% 0,100% 100%)"></div></div>
-<div style="display:flex;align-items:center;gap:28px;margin-top:12px">{TUBE}<div style="width:3px;height:96px;background:#ffffff;flex:none"></div>
-<div style="display:flex;flex-direction:column;gap:2px;font-size:28px;line-height:34px;font-weight:700">
+<div style="display:flex;align-items:center;gap:28px;margin-top:12px">{TUBE}<div style="width:3px;height:120px;background:#ffffff;flex:none"></div>
+<div style="display:flex;flex-direction:column;gap:2px;font-size:38px;line-height:44px;font-weight:700">
 <p style="margin:0;color:#ffffff">{t1}</p><p style="margin:0;color:{YELLOW}">{t2}</p><p style="margin:0;color:#ffffff">{t3}</p></div></div>
 </div></body></html>"""
 
