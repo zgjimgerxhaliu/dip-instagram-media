@@ -3,14 +3,16 @@ No tagline anywhere: uses tools/logo-disc-plain.png (the DIP disc without "And j
 
 Usage:
     python3 tools/render_video.py spec.json tiktok/<file-name>.mp4      15 s video
-    python3 tools/render_video.py spec.json stories/<file-name>.png     Story image (layout snowtip)
+    python3 tools/render_video.py spec.json stories/<file-name>.png     Story image (layouts snowtip, storytip)
 
 Layouts and spec fields (Albanian text; the hook always fills the screen for the first 2.6 s):
-  tip      white. label, hook, answer, body, fix, footer; art "tiles" (limescale line that clears)
+  tip      white. label, hook, answer, body, fix, footer; optional "art": "tiles" (limescale line that clears; default: water waves)
+  checklist yellow, white card. hook, title, items (3-4, under ~28 chars each), footer
   split    yellow, two stacked cards. hook, title, left/right {label, headline, body, days}, footer
   bigfact  ocean blue with rings. label1, hook, label2, answer, body, tip [3 lines]
   scenes   full-screen colour scenes: "scenes" exactly as in render_reel_scenes.py
-  snowtip  Story image on navy with snow and a covered pool. label, headline, body
+  snowtip  Story image on navy with snow and a covered pool (winter only). label, headline, body
+  storytip Story image. "look": "white" | "yellow" | "ocean"; label, headline, body
 Every video ends on a logo card; "end_bg" sets its colour. Text stays inside x 90-950, y 260-1500.
 """
 import html
@@ -77,7 +79,52 @@ def tiles(at, clear=None):
             f'animation:in .4s ease-out {at}s both">{g}{crust}</svg>')
 
 
+def waves(at, clear=None):
+    w = "".join(f'<path d="M-60 {y} ' + "".join(f"q75 {-46 if i % 2 else 46} 150 0 " for i in range(8)) + f'V425 H-60Z" fill="{c}"/>'
+                for y, c in ((90, YELLOW), (150, OCEAN), (220, BLUE)))
+    return (f'<svg width="1080" height="425" viewBox="0 0 1080 425" style="position:absolute;left:0;bottom:0;animation:in .4s ease-out {at}s both">{w}</svg>')
+
+
+def checklist(s):
+    a = corner(0, f"box-shadow:0 0 0 10px {BLUE};") + p(s["hook"], 150, NAVY, .15)
+    n = len(s["items"])
+    step = 6.0 / n
+    tick = (f'<svg width="84" height="84" viewBox="0 0 56 56" style="flex:none"><circle cx="28" cy="28" r="28" fill="{NAVY}"/>'
+            f'<path d="M16 29 L25 37 L41 20" stroke="{YELLOW}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>')
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:32px;animation:up .4s ease-out {3.1 + i * step:.2f}s both">{tick}'
+                   f'<p style="margin:0;font-size:58px;line-height:66px;font-weight:900;color:{NAVY}">{T(t)}</p></div>' for i, t in enumerate(s["items"]))
+    b = (corner(2.6, f"box-shadow:0 0 0 10px {BLUE};") + p(s["title"], 92, NAVY, 2.65, mb=44) +
+         f'<div style="width:900px;background:{WHITE};border-radius:52px;padding:54px 48px;display:flex;flex-direction:column;gap:44px;'
+         f'animation:up .4s ease-out 2.8s both">{rows}</div>' +
+         f'<p style="margin:44px 0 0;align-self:flex-start;background:{NAVY};color:#fff;border-radius:36px;padding:26px 40px;font-size:54px;'
+         f'line-height:62px;font-weight:900;animation:pop .4s cubic-bezier(.2,1.4,.4,1) 9.8s both">{T(s["footer"])}</p>')
+    return {"pops": [round(3.1 + i * step, 2) for i in range(n)] + [9.8], "scenes": [{"at": 0, "bg": YELLOW, "raw": a}, {"at": 2.6, "bg": YELLOW, "raw": b}]}
+
+
+def storytip(s):
+    bg, head, fg, pb, pf, ring = {"white": (WHITE, NAVY, NAVY, BLUE, WHITE, ""),
+                                  "yellow": (YELLOW, NAVY, NAVY, NAVY, YELLOW, f"box-shadow:0 0 0 12px {BLUE};"),
+                                  "ocean": (OCEAN, YELLOW, WHITE, YELLOW, NAVY, "")}[s.get("look", "white")]
+    if s.get("look") == "ocean":
+        art = (f'<svg width="1100" height="1100" viewBox="0 0 620 620" style="position:absolute;right:-480px;bottom:-420px">'
+               f'<circle cx="310" cy="310" r="290" fill="none" stroke="{BLUE}" stroke-width="36"/><circle cx="310" cy="310" r="190" fill="none" '
+               f'stroke="{BLUE}" stroke-width="36"/><circle cx="310" cy="310" r="92" fill="{YELLOW}"/></svg>')
+    else:
+        art = waves(0).replace("animation:in .4s ease-out 0s both", "")
+        if s.get("look") == "yellow":
+            art = art.replace(f'fill="{YELLOW}"', f'fill="{WHITE}"')
+    return (f'<!doctype html><html lang="sq"><head><meta charset="utf-8"><style>{font_faces()}body{{margin:0}}</style></head><body>'
+            f'<div class="stage" style="position:relative;width:1080px;height:1920px;overflow:hidden;background:{bg};font-family:Figtree">{art}'
+            f'<div id="c" style="position:absolute;left:72px;right:72px;top:270px;display:flex;flex-direction:column;align-items:flex-start;gap:56px">'
+            f'<div style="display:flex;align-items:center;justify-content:space-between;width:100%"><p style="margin:0;background:{pb};color:{pf};'
+            f'border-radius:999px;padding:18px 40px;font-size:40px;line-height:44px;font-weight:900;letter-spacing:.07em">{T(s["label"])}</p>'
+            f'<img src="{LOGO}" style="width:150px;border-radius:50%;{ring}"></div>'
+            f'<h1 style="margin:0;color:{head};font-size:132px;line-height:140px;font-weight:900">{T(s["headline"])}</h1>'
+            f'<p style="margin:0;color:{fg};font-size:62px;line-height:78px;font-weight:800">{T(s["body"])}</p></div></div></body></html>')
+
+
 def tip(s):
+    tiles = globals()["tiles"] if s.get("art") == "tiles" else waves
     a = (corner(0) + pill(s["label"], BLUE, WHITE, .05) + p(s["hook"], 148, NAVY, .15) + tiles(0))
     b = (corner(2.6) + p(s["answer"], 132, BLUE, 2.7) +
          f'<div style="width:170px;height:16px;border-radius:8px;background:{YELLOW};margin:6px 0 44px;animation:up .3s ease-out 3.1s both"></div>' +
@@ -152,9 +199,9 @@ def snowtip(s):
 def main():
     spec, out = json.load(open(sys.argv[1], encoding="utf-8")), sys.argv[2]
     lay = spec["layout"]
-    if lay == "snowtip":
+    if lay in ("snowtip", "storytip"):
         with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as t:
-            t.write(snowtip(spec))
+            t.write({"snowtip": snowtip, "storytip": storytip}[lay](spec))
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             br = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"))
@@ -167,7 +214,7 @@ def main():
             br.close()
         print(f"rendered {out}; bottom {b:.0f}px ({'OK' if b <= 1580 else 'TOO TALL'})")
         return
-    full = {"scenes": list(spec["scenes"])} if lay == "scenes" else {"tip": tip, "split": split, "bigfact": bigfact}[lay](spec)
+    full = {"scenes": list(spec["scenes"])} if lay == "scenes" else {"tip": tip, "checklist": checklist, "split": split, "bigfact": bigfact}[lay](spec)
     full["scenes"].append(end(spec))
     if spec.get("music"):
         full["music"] = spec["music"]

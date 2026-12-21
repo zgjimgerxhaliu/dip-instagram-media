@@ -35,5 +35,5 @@ generated music (default track, or "music": "summer" for a second, brighter trac
 
     python3 tools/render_video.py spec.json tiktok/2027-01-tiktok-topic-name.mp4
 
-The post templates as 15 s videos, plus a winter Story, all without the tagline (logo-disc-plain.png).
-Use them so videos in the same week do not share one look. See the docstring; examples: the 29 Dec to 3 Jan specs.
+The post templates as 15 s videos (tip, checklist, split, bigfact, scenes) and Story tips (storytip in 3 looks, snowtip for winter).
+All renderers now use the logos without the tagline (logo-plain.png, logo-disc-plain.png); no "And just swim." line in images or videos. Use a different template for each item in a week. See the docstring; examples: the 29 Dec to 3 Jan specs.

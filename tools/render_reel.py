@@ -105,13 +105,13 @@ html,body{{margin:0;background:#0479f6}}
 @keyframes spark{{0%{{opacity:0;transform:scale(.2)}}60%{{opacity:1;transform:scale(1.15)}}100%{{opacity:1;transform:scale(1)}}}}
 @keyframes shake{{0%,100%{{transform:rotate(0)}}25%{{transform:rotate(-4deg)}}75%{{transform:rotate(4deg)}}}}
 </style></head><body><div class="stage">
-<img class="logo" src="file://{HERE}/logo.png" alt="">
+<img class="logo" src="file://{HERE}/logo-plain.png" alt="">
 <div class="q">{label}<div style="width:3px;align-self:stretch;background:#f6de04;flex:none"></div><h1>{E(nb(spec["question"]))}</h1><div class="tailq"></div></div>
 {pool_html}
 <div class="card">{a_label}<p class="head">{E(spec["answer"])}</p>{rows}</div>
 <div class="tip"><svg width="110" height="110" viewBox="0 0 96 96" style="flex:none"><circle cx="48" cy="48" r="44" stroke="#ffffff" stroke-width="5" fill="none"/><path d="M38 24H58M42 24V64a6 6 0 0 0 12 0V24M42 46H54" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
 <div style="width:3px;align-self:stretch;background:#f6de04;flex:none"></div><div><p>{t1}</p><p style="color:#f6de04">{t2}</p><p>{t3}</p></div></div>
-<div class="end"><img src="file://{HERE}/logo.png" alt=""><p>{end_line}</p></div>
+<div class="end"><img src="file://{HERE}/logo-plain.png" alt=""><p>{end_line}</p></div>
 </div></body></html>"""
     return page, pops, has_pool
 

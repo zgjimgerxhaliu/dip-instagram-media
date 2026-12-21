@@ -50,13 +50,12 @@ def build(spec):
                 f"Shiko postimin në profilin tonë</p>")
     else:
         label = E(spec.get("label", "KËSHILLË E JAVËS"))
-        body = (f"<img src='file://{HERE}/logo.png' style='width:240px;height:246px;display:block'>"
+        body = (f"<img src='file://{HERE}/logo-plain.png' style='width:240px;height:246px;display:block'>"
                 f"<p class='pill'>{label}</p>"
                 f"<div style='width:100%;box-sizing:border-box;background:#fdfdfd;border-radius:48px;padding:56px 56px;"
                 f"display:flex;flex-direction:column;gap:24px'>"
                 f"<p style='margin:0;color:#0479f6;font-size:64px;line-height:70px;font-weight:900'>{E(nb(spec['headline']))}</p>"
-                f"<p style='margin:0;color:#032f89;font-size:40px;line-height:52px;font-weight:700'>{E(nb(spec['body']))}</p></div>"
-                f"<p style='margin:0;color:#fff;font-size:36px;line-height:44px;font-weight:800'>And just swim.</p>")
+                f"<p style='margin:0;color:#032f89;font-size:40px;line-height:52px;font-weight:700'>{E(nb(spec['body']))}</p></div>")
     return base + body + "</div></body></html>"
 
 

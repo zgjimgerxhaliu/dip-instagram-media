@@ -85,7 +85,7 @@ def build(spec):
     t1, t2, t3 = (E(x) for x in spec["tip"])
     return f"""<!doctype html><html lang="sq"><head><meta charset="utf-8"><style>{font_faces()}body{{margin:0}}</style></head><body>
 <div style="width:1080px;height:1080px;box-sizing:border-box;padding:36px 48px;background:{BLUE};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-family:Figtree,sans-serif">
-<img src="file://{HERE}/logo.png" style="width:{logo}px;height:{round(logo*1.0236)}px;display:block">
+<img src="file://{HERE}/logo-plain.png" style="width:{logo}px;height:{round(logo*1.0236)}px;display:block">
 <div style="position:relative;width:100%;box-sizing:border-box;background:{OCEAN};border-radius:44px;padding:30px 40px;display:flex;align-items:center;gap:28px">
 {q_label}<div style="width:3px;align-self:stretch;background:{YELLOW};flex:none"></div>
 <h1 style="margin:0;color:#ffffff;font-size:58px;line-height:66px;font-weight:800">{question}</h1>
@@ -108,7 +108,7 @@ def main():
     else:
         sys.path.insert(0, HERE)
         from post_layouts import build_extra
-        page_html = build_extra(spec, f"file://{HERE}/logo-disc.png", font_faces())
+        page_html = build_extra(spec, f"file://{HERE}/logo-disc-plain.png", font_faces())
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as tmp:
         tmp.write(page_html)
     from playwright.sync_api import sync_playwright

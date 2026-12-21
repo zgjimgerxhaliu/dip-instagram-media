@@ -132,7 +132,7 @@ def build(spec):
         dark = sc["bg"].lower() in DARK
         inner = []
         if sc.get("logo"):
-            inner.append(f'<img src="file://{HERE}/logo-disc.png" style="width:420px;height:420px;'
+            inner.append(f'<img src="file://{HERE}/logo-disc-plain.png" style="width:420px;height:420px;'
                          f'animation:pop .5s cubic-bezier(.2,1.4,.4,1) {at + .1}s both">')
         if sc.get("number"):
             inner.append(f'<p class="num" style="color:{"#f6de04" if dark else "#032f89"};'

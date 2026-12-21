@@ -6,5 +6,6 @@
  "body": "Krijohet kur pH-i qëndron i lartë për kohë të gjatë.",
  "fix": "Mbaje pH-in 7,2 deri 7,6 dhe pastroje me furçë.",
  "footer": "pH Down e ul kur është i lartë.",
- "end_bg": "#fdfdfd"
+ "end_bg": "#fdfdfd",
+ "art": "tiles"
 }
