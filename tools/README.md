@@ -30,3 +30,10 @@ and `tip` (one fact on one screen). 1080 x 1920; content stays clear of Instagra
 A second Reel look so Reels do not all feel the same: full-screen colour scenes, one idea per scene, big type
 (hook 120-190 px, steps about 104 px, nothing under 64 px), an optional pool that turns from green to blue, and the
 generated music (default track, or "music": "summer" for a second, brighter track at 122 bpm). See the docstring for the spec; example: specs/2027-03-reel-hapja-e-pishines-v2.json.
+
+## Vertical templates (tip, split, bigfact, scenes, snowtip)
+
+    python3 tools/render_video.py spec.json tiktok/2027-01-tiktok-topic-name.mp4
+
+The post templates as 15 s videos, plus a winter Story, all without the tagline (logo-disc-plain.png).
+Use them so videos in the same week do not share one look. See the docstring; examples: the 29 Dec to 3 Jan specs.

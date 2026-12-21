@@ -1,11 +1,14 @@
 {
- "layout": "myth",
- "question": "Uji i kthjellët është gjithmonë i sigurt.",
+ "layout": "bigfact",
+ "label1": "MIT",
+ "hook": "Uji i kthjellët është gjithmonë i sigurt.",
+ "label2": "E VËRTETA",
  "answer": "Jo gjithmonë.",
  "body": "Uji duket i pastër edhe kur klori është i ulët. Vetëm testi e tregon.",
  "tip": [
   "Fëmijët presin të hidhen?",
   "Testo klorin dhe pH-in.",
   "Zgjat vetëm pak minuta."
- ]
+ ],
+ "end_bg": "#137dc5"
 }

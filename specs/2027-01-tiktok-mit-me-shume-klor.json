@@ -1,11 +1,82 @@
 {
- "layout": "myth",
- "question": "Më shumë klor, ujë më i pastër.",
- "answer": "Ekuilibri pastron.",
- "body": "Klori i tepërt irriton sytë dhe lëkurën. Uji i mirë kërkon sasinë e duhur dhe pH në vend.",
- "tip": [
-  "Nuk je i sigurt sa?",
-  "Testo ujin më parë.",
-  "Pastaj llogarit dozën."
- ]
+ "layout": "scenes",
+ "scenes": [
+  {
+   "at": 0,
+   "bg": "#032f89",
+   "center": true,
+   "lines": [
+    {
+     "text": "Më shumë klor,",
+     "size": 116,
+     "colour": "#fdfdfd",
+     "at": 0.1
+    },
+    {
+     "text": "ujë më i pastër?",
+     "size": 104,
+     "colour": "#f6de04",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "at": 2.6,
+   "bg": "#0479f6",
+   "center": true,
+   "lines": [
+    {
+     "text": "Jo.",
+     "size": 330,
+     "colour": "#f6de04",
+     "at": 0.1
+    },
+    {
+     "text": "Ekuilibri pastron.",
+     "size": 100,
+     "colour": "#fdfdfd",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "at": 5.8,
+   "bg": "#fdfdfd",
+   "center": true,
+   "lines": [
+    {
+     "text": "Klori i tepërt",
+     "size": 118,
+     "colour": "#032f89",
+     "at": 0.1
+    },
+    {
+     "text": "irriton sytë dhe lëkurën.",
+     "size": 118,
+     "colour": "#0479f6",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "at": 9.2,
+   "bg": "#f6de04",
+   "center": true,
+   "lines": [
+    {
+     "text": "Testo ujin më parë.",
+     "size": 124,
+     "colour": "#032f89",
+     "at": 0.1
+    },
+    {
+     "text": "Pastaj llogarit dozën.",
+     "size": 124,
+     "colour": "#0479f6",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "end_bg": "#032f89"
 }
