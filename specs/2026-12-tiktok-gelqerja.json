@@ -1,0 +1,11 @@
+{
+ "layout": "qa",
+ "question": "Shtresë e bardhë në pllakat e pishinës?",
+ "answer": "Është gëlqere.",
+ "body": "Krijohet kur pH-i qëndron i lartë për kohë të gjatë. Mbaje pH-in 7,2 deri 7,6 dhe pastroje me furçë.",
+ "tip": [
+  "E pastron dhe kthehet?",
+  "Testo pH-in.",
+  "pH Down e ul kur është i lartë."
+ ]
+}

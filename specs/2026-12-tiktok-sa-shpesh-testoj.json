@@ -1,0 +1,11 @@
+{
+ "layout": "qa",
+ "question": "Sa shpesh ta testoj ujin e pishinës?",
+ "answer": "2-3 herë në javë.",
+ "body": "Kaq në sezon, kur pishina përdoret. Në dimër, kur është e mbuluar, mjafton 1 herë në muaj.",
+ "tip": [
+  "E harron shpesh?",
+  "Zgjidh ditë fikse.",
+  "Testo klorin dhe pH-in bashkë."
+ ]
+}
